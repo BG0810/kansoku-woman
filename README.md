@@ -34,6 +34,8 @@ CSSを変更したのに見た目が変わらないときは、ブラウザの�
 
 Git に入っているファイルだけが公開されます。`AGENTS.md` などの内部資料は `.gitignore` で外してあるので、公開されません。
 
+push しても自動で公開されないときは、GitHub の **Settings → Applications → Cloudflare Workers and Pages → Configure** を開き、Repository access に `kansoku-woman` が入っているか確かめてください。入っていないと、Cloudflare の画面に「このプロジェクトは Git アカウントから切断されています」と出て、push が届きません（移行した日に実際に起きました）。
+
 ### 旧URLからの転送
 
 - **GitHub Pages**（`romaconobatou.github.io/kansoku-woman/`）: `gh-pages` ブランチに転送用のページだけを置き、GitHub Pages の公開元をそのブランチにしています。`main` の変更は GitHub Pages には出ません
