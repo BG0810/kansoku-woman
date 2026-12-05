@@ -2,11 +2,11 @@
 .claude/
 
 # Netlify へアップロードするための複製。
-# GitHub Pages はリポジトリ直下を公開するため、二重管理をやめる。
+# Cloudflare Pages はリポジトリ直下を公開するため、二重管理をやめる。
 publish/
 
-# 旧NetlifyサイトをGitHub Pagesへ転送するためのファイル一式。
-# Netlifyへ手動デプロイする用途で、GitHub Pages側には不要。
+# 旧Netlifyサイトを新しい公開先（Cloudflare Pages）へ転送するためのファイル一式。
+# Netlifyへ手動デプロイする用途で、公開リポジトリには不要。
 netlify-redirect/
 
 # 内部資料。公開リポジトリには載せない。

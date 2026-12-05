@@ -20,24 +20,24 @@ python -m http.server 8080
 
 CSSを変更したのに見た目が変わらないときは、ブラウザのキャッシュが残っています。`Ctrl` + `F5` で再読み込みしてください。
 
-## GitHub Pages で公開する
+## 公開先
 
-`main` ブランチの直下を、そのまま公開する構成です。
+**https://kansoku.romaco0810.com/** で公開しています（2026年12月6日に GitHub Pages から Cloudflare Pages へ移しました）。
 
-1. GitHub でリポジトリを作成します（GitHub Pages を無料で使う場合は Public にします）
-2. リモートを登録して push します
+| 項目 | 内容 |
+|---|---|
+| ホスティング | Cloudflare Pages（プロジェクト名 `kansoku-woman`） |
+| 仮のURL | `https://kansoku-woman.pages.dev/` |
+| 連携 | GitHub の `main` ブランチと Git 連携。`git push` するたびに自動で公開されます |
+| ビルド | なし（フレームワーク: なし、ビルドコマンド・出力ディレクトリ: 空欄）。リポジトリ直下をそのまま公開します |
+| ドメイン | `kansoku.romaco0810.com`。Cloudflare のカスタムドメイン機能で設定し、DNS の CNAME も Cloudflare が自動で作りました |
 
-   ```bash
-   git remote add origin https://github.com/<ユーザー名>/<リポジトリ名>.git
-   git push -u origin main
-   ```
+Git に入っているファイルだけが公開されます。`AGENTS.md` などの内部資料は `.gitignore` で外してあるので、公開されません。
 
-3. リポジトリの **Settings** → **Pages** を開きます
-4. Source を「Deploy from a branch」、Branch を `main` / `/ (root)` にして Save します
+### 旧URLからの転送
 
-数分後、`https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます。以降は `git push` するたびに自動で更新されます。
-
-`.nojekyll` は、GitHub Pages が既定で走らせる Jekyll の処理を止めるための空ファイルです。削除しないでください。
+- **GitHub Pages**（`romaconobatou.github.io/kansoku-woman/`）: `gh-pages` ブランチに転送用のページだけを置き、GitHub Pages の公開元をそのブランチにしています。`main` の変更は GitHub Pages には出ません
+- **Netlify**（最初の公開先）: `netlify-redirect/` を Netlify へ手動でアップロードして転送しています。このフォルダは `.gitignore` に入っています
 
 ## ファイル構成
 
